@@ -1,6 +1,6 @@
 # Coastal Highway — Test Drive Simulator
 
-**Version v1.0.3** — a complete, playable 3D open-road driving simulator in a single self-contained HTML file. No build step, no external assets at all — Three.js 0.160.0 is bundled inline.
+**Version v1.0.4** — a complete, playable 3D open-road driving simulator in a single self-contained HTML file. No build step, no external assets at all — Three.js 0.160.0 is bundled inline.
 
 ## How to run
 
@@ -63,7 +63,7 @@ Touch devices get on-screen steer / throttle / brake / nitro buttons. Gamepad is
 
 ## Files
 
-- `index.html` — the whole game (v1.0.3)
+- `index.html` — the whole game (v1.0.4)
 - `README.md` — this file
 
 ## v1.0.1 fix (Nov 26, 2026)
@@ -80,3 +80,7 @@ Touch devices get on-screen steer / throttle / brake / nitro buttons. Gamepad is
 ## v1.0.3 fix (Nov 26, 2026)
 
 - **Audio error while reversing:** `player.gear` is the string `'R'` in reverse, and `updateAudio()` fed it into oscillator-frequency math, producing `NaN` and a `setTargetAtTime` exception every frame while reversing. The audio update now uses a numeric gear (1 when reversing). Found by the phone audit's console log.
+
+## v1.0.4 fix (Nov 26, 2026)
+
+- **Left/right steering was reversed:** pressing Right (D / → / right touch button) turned the car screen-left, and Left turned it screen-right. Root cause: the chase camera sits behind the car looking along +Z, so screen-right is world −X, but Right input increased heading, which moves the car toward world +X (screen-left). Fixed at the steering input — Right/D/→ now decreases heading, Left increases it, and the gamepad stick sign is flipped the same way. Front-wheel angle, body roll and drift all follow from the same input, so they flip with it. Verified in a real browser: holding Right moves the car screen-right, holding Left moves it screen-left, for keyboard and touch.
